@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Autorización de viaje de menor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Autorización del acudiente para viaje de menor de edad</h1>
+  <p class="lead" id="evento"></p>
+
+  <form id="form" novalidate autocomplete="off">
+    <fieldset>
+      <legend>Datos del acudiente</legend>
+      <label for="acudiente">Nombre completo del acudiente</label>
+      <input id="acudiente" name="acudiente" type="text" autocomplete="off" required>
+      <span class="err" data-for="acudiente"></span>
+
+      <label for="cedula">Cédula de ciudadanía (solo números)</label>
+      <input id="cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off" required>
+      <span class="err" data-for="cedula"></span>
+
+      <label for="telefono">Teléfono de contacto (celular, 10 dígitos)</label>
+      <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="off" placeholder="3001234567" required>
+      <span class="err" data-for="telefono"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos del menor</legend>
+      <label for="menor">Nombre completo del menor</label>
+      <input id="menor" name="menor" type="text" autocomplete="off" required>
+      <span class="err" data-for="menor"></span>
+
+      <label for="tipoDoc">Tipo de documento del menor</label>
+      <select id="tipoDoc" name="tipoDoc" required>
+        <option value="">Seleccione…</option>
+        <option>Tarjeta de identidad</option>
+        <option>Registro civil de nacimiento</option>
+        <option>Pasaporte</option>
+        <option>Otro</option>
+      </select>
+      <span class="err" data-for="tipoDoc"></span>
+
+      <label for="numDoc">Número de documento del menor</label>
+      <input id="numDoc" name="numDoc" type="text" autocomplete="off" required>
+      <span class="err" data-for="numDoc"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>Firma</legend>
+      <label for="pad">Firme con el dedo dentro del recuadro</label>
+      <div class="padwrap"><canvas id="pad" aria-label="Recuadro de firma" role="img"></canvas></div>
+      <button type="button" id="borrar" class="secondary">Borrar firma</button>
+      <span class="err" data-for="pad"></span>
+    </fieldset>
+
+    <fieldset>
+      <legend>Declaraciones</legend>
+      <label class="check"><input type="checkbox" id="d1" required>
+        <span>Declaro que soy el acudiente del (la) menor, que los datos suministrados son verídicos y que firmo esta autorización bajo mi responsabilidad.</span></label>
+      <label class="check"><input type="checkbox" id="d2" required>
+        <span>Entiendo que la falsificación de firmas o la falsedad en documentos constituye un delito conforme al Código Penal colombiano (Ley 599 de 2000) y acarrea responsabilidad penal.</span></label>
+      <label class="check"><input type="checkbox" id="d3" required>
+        <span>Autorizo el tratamiento de mis datos personales y los del (la) menor, conforme a la Ley 1581 de 2012, únicamente para gestionar esta autorización de viaje.</span></label>
+      <span class="err" data-for="decl"></span>
+    </fieldset>
+
+    <button type="submit" id="enviar">Generar y enviar autorización</button>
+  </form>
+
+  <p id="estado" role="status" aria-live="polite"></p>
+
+  <section id="resultado" hidden>
+    <h2>Autorización generada</h2>
+    <button type="button" id="whatsapp">Compartir por WhatsApp</button>
+    <button type="button" id="descargar" class="secondary">Descargar PDF</button>
+    <button type="button" id="reintentar" class="secondary" hidden>Reintentar envío</button>
+    <button type="button" id="nueva" class="secondary">Nueva autorización</button>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
