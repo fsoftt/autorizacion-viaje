@@ -58,8 +58,10 @@
     return { iso: iso, legible: legible, stamp: p.year + p.month + p.day + "-" + p.hour + p.minute };
   }
 
-  function slug(s) {
-    return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "menor";
+  // Student name as typed (accents and spaces kept), minus characters invalid in file names.
+  function nombreArchivo(s) {
+    var limpio = s.normalize("NFC").replace(/[\\/:*?"<>|\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+    return (limpio || "menor") + ".pdf";
   }
 
   async function sha256(text) {
@@ -160,7 +162,7 @@
       var sigPng = pad.toDataURL("image/png");
       var d = { acudiente: v("acudiente"), cedula: v("cedula"), telefono: v("telefono"), menor: v("menor"), tipoDoc: v("tipoDoc"), numDoc: v("numDoc"), sigPng: sigPng, t: t, id: uuid(), hash: await sha256(sigPng) };
       var blob = buildPdf(d);
-      var filename = "autorizacion_" + slug(d.menor) + "_" + t.stamp + ".pdf";
+      var filename = nombreArchivo(d.menor);
       state.file = new File([blob], filename, { type: "application/pdf" });
       state.payload = { filename: filename, pdfBase64: await blobToBase64(blob),
         meta: { acudiente: d.acudiente, cedula: d.cedula, menor: d.menor, docMenor: d.tipoDoc + " " + d.numDoc, telefono: d.telefono, fecha: t.iso, id: d.id } };

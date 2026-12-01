@@ -11,7 +11,9 @@ function doPost(e) {
   try {
     var data = JSON.parse(e.postData.contents);
     var filename = String(data.filename || "");
-    if (!/^[\w.\-]+\.pdf$/i.test(filename)) throw new Error("Nombre de archivo inválido");
+    if (!/\.pdf$/i.test(filename) || /[\\\/:*?"<>|\x00-\x1f]/.test(filename) || filename.length > 100) {
+      throw new Error("Nombre de archivo inválido");
+    }
     if (!data.pdfBase64) throw new Error("PDF faltante");
     var bytes = Utilities.base64Decode(data.pdfBase64);
     if (bytes.length > MAX_BYTES) throw new Error("Archivo demasiado grande");
